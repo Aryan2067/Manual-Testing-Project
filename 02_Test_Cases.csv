@@ -1,0 +1,46 @@
+Test Case ID,Scenario ID,Module,Test Case Description,Pre-conditions,Test Steps,Expected Result,Status,Priority,Severity
+TC_01,TS_01,Auth,Verify registration with valid data,None,Navigate to Register -> Enter valid details -> Click Submit,Account is created successfully,Passed,High,High
+TC_02,TS_01,Auth,Verify registration with existing email,Existing account present,Navigate to Register -> Enter existing email -> Click Submit,Error message shown indicating email exists,Passed,Medium,Medium
+TC_03,TS_01,Auth,Verify registration with blank fields,None,Navigate to Register -> Leave fields blank -> Click Submit,Mandatory field validation errors displayed,Passed,High,High
+TC_04,TS_02,Auth,Verify login with valid credentials,Valid account exists,Navigate to Login -> Enter valid credentials -> Click Login,User logged in and redirected to Home Page,Passed,High,Critical
+TC_05,TS_03,Auth,Verify login with invalid email,None,Navigate to Login -> Enter unregistered email -> Click Login,Invalid credentials error message displayed,Passed,High,High
+TC_06,TS_03,Auth,Verify login with invalid password,Valid account exists,Navigate to Login -> Enter valid email and wrong password,Invalid credentials error message displayed,Passed,High,High
+TC_07,TS_03,Auth,Verify login with blank fields,None,Navigate to Login -> Leave fields blank -> Click Login,Mandatory field validation errors displayed,Passed,Medium,Medium
+TC_08,TS_03,Auth,Verify password masking during login,None,Navigate to Login -> Type in password field,Password characters are masked as asterisks or dots,Passed,Medium,Low
+TC_09,TS_04,Auth,Verify forgot password with valid email,Valid account exists,Navigate to Forgot Password -> Enter email -> Submit,Reset link sent to email,Failed,High,High
+TC_10,TS_04,Auth,Verify forgot password with unregistered email,None,Navigate to Forgot Password -> Enter invalid email -> Submit,Error user not found message displayed,Passed,Medium,Low
+TC_11,TS_05,Auth,Verify logout functionality,User is logged in,Click User Profile -> Click Logout,User logged out and redirected to Login page,Passed,High,High
+TC_12,TS_06,Search,Verify valid product search,Products exist in DB,Enter valid product name in search -> Press Enter,Relevant products displayed in results,Passed,High,High
+TC_13,TS_07,Search,Verify search with no results,None,Enter random alphanumeric string -> Press Enter,"No products found" message displayed,Passed,Medium,Medium
+TC_14,TS_07,Search,Verify search with special characters,None,Enter special chars in search -> Press Enter,System handles input without crashing,Passed,Medium,High
+TC_15,TS_06,Search,Verify search is case-insensitive,Products exist in DB,Search using mixed casing -> Press Enter,Results match regardless of casing,Passed,Low,Low
+TC_16,TS_08,Search,Verify filtering by category,Search results loaded,Select a specific category from filter sidebar,Only products from selected category shown,Passed,High,Medium
+TC_17,TS_08,Search,Verify filtering by price range,Search results loaded,Set min and max price -> Apply,Only products within range shown,Passed,High,Medium
+TC_18,TS_09,Search,Verify sorting price low to high,Search results loaded,Select sort by Price Low to High,Products sorted ascending by price,Failed,Medium,Medium
+TC_19,TS_09,Search,Verify sorting price high to low,Search results loaded,Select sort by Price High to Low,Products sorted descending by price,Passed,Medium,Medium
+TC_20,TS_10,Product,Verify product details page loads images,Product clicked,Click on product from list,Product images load correctly,Failed,High,High
+TC_21,TS_10,Product,Verify product price matches search screen,Product clicked,Compare price on search list and details page,Prices match exactly,Passed,High,Critical
+TC_22,TS_11,Cart,Verify Add to Cart from product page,On Product Details,Click Add to Cart button,Product added notification displayed,Passed,High,Critical
+TC_23,TS_12,Cart,Verify Add to Cart updates cart counter,Cart is empty,Click Add to Cart button,Header cart icon shows 1,Passed,High,High
+TC_24,TS_16,Cart,Verify navigating to cart page,Item added to cart,Click on Cart Icon,Redirected to Cart Summary page,Passed,High,High
+TC_25,TS_13,Cart,Verify increasing item quantity in cart,Item in cart,Click plus button on quantity selector,Quantity increases and total price updates,Passed,High,High
+TC_26,TS_13,Cart,Verify decreasing item quantity in cart,Quantity is 2,Click minus button on quantity selector,Quantity decreases and total price updates,Passed,Medium,Medium
+TC_27,TS_14,Cart,Verify removing item from cart,Item in cart,Click Remove button,Item disappears from cart list,Failed,High,High
+TC_28,TS_10,Cart,Verify cart total calculation,Multiple items in cart,Sum individual item totals,Total matches sum over all items,Passed,High,Critical
+TC_29,TS_15,Cart,Verify cart persists when page refreshed,Item in cart,Refresh browser window,Cart retains previously added items,Passed,Medium,High
+TC_30,TS_16,Checkout,Verify checkout button from cart,Item in cart,Click Proceed to Checkout button,Redirected to Checkout page,Failed,High,Critical
+TC_31,TS_16,Checkout,Verify Guest Checkout option,Logged out user,Click checkout from cart,Option for Guest Checkout or Login shown,Passed,Medium,High
+TC_32,TS_17,Checkout,Verify adding valid shipping details,On Checkout Step 1,Fill all valid shipping fields -> Next,Proceeds to Payment Step,Passed,High,High
+TC_33,TS_18,Checkout,Verify missing shipping fields validation,On Checkout Step 1,Leave Zip code blank -> Next,Inline validation error displayed,Passed,Medium,Medium
+TC_34,TS_17,Checkout,Verify billing same as shipping check,On Checkout Step 1,Check "Same as Shipping" box,Billing address section is hidden/copied,Passed,Low,Low
+TC_35,TS_19,Checkout,Verify applying valid promo code,On Checkout summary,Enter valid PROMO -> Apply,Discount deducted from Order Total,Passed,High,High
+TC_36,TS_19,Checkout,Verify applying expired promo code,On Checkout summary,Enter expired PROMO -> Apply,Validation message shows code is expired,Failed,Medium,Medium
+TC_37,TS_20,Payment,Verify credit card payment - valid,On Payment Step,Enter valid card -> CVV -> Submit,Payment succeeds and routes to Confirm,Passed,High,Critical
+TC_38,TS_21,Payment,Verify payment - invalid card number,On Payment Step,Enter 15 digit card -> Submit,Frontend validation blocks submission,Passed,High,High
+TC_39,TS_21,Payment,Verify payment - expired card,On Payment Step,Enter past expiry date -> Submit,Gateway rejection error displayed,Passed,High,High
+TC_40,TS_21,Payment,Verify payment - invalid CVV,On Payment Step,Enter incorrect CVV -> Submit,Gateway rejection error displayed,Passed,High,High
+TC_41,TS_22,Orders,Verify order confirmation page display,Payment successful,Observe Order Confirmation screen,Order number and Success msg shown,Passed,High,Critical
+TC_42,TS_22,Orders,Verify order confirmation shows total,On Confirm Page,Check paid amount,Paid amount matches Checkout total,Passed,High,High
+TC_43,TS_24,Orders,Verify order appears in Order History,Order placed,Navigate to Profile -> Order History,New order is listed at the top,Failed,High,High
+TC_44,TS_25,UI/UX,Verify responsive layout on mobile,Any Page,Resize browser to 375px width,Layout adjusts without horizontal scrolling,Failed,Medium,Medium
+TC_45,TS_16,Perf,Verify checkout process loads quickly,Cart page,Click Proceed to Checkout,Page loads completely under 3 seconds,Passed,Low,Low

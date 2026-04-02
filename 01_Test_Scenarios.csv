@@ -1,0 +1,26 @@
+Scenario ID,Module,Requirement,Test Scenario Description
+TS_01,Auth,User Registration,Validate User Registration functionality with valid and invalid inputs
+TS_02,Auth,User Login,Validate User Login functionality with valid credentials
+TS_03,Auth,User Login,Validate User Login functionality with invalid credentials
+TS_04,Auth,Password Recovery,Validate Forgot Password functionality with registered email
+TS_05,Auth,Logout,Validate User Logout functionality
+TS_06,Search,Search Box,Validate Search functionality using valid product names
+TS_07,Search,Search Box,Validate Search functionality using invalid keywords
+TS_08,Search,Filters,Validate filtering search results by category
+TS_09,Search,Sorting,Validate sorting search results by Price (Low to High & High to Low)
+TS_10,Product,Details Page,Validate UI and data accuracy on the Product Details page
+TS_11,Cart,Add to Cart,Validate adding a single product to the cart from the details page
+TS_12,Cart,Cart Counter,Validate the cart icon counter updates correctly upon adding items
+TS_13,Cart,Update Cart,Validate increasing and decreasing item quantity in the cart
+TS_14,Cart,Remove Item,Validate removing an item completely from the cart
+TS_15,Cart,Cart Persistence,Validate cart data persists after a page reload
+TS_16,Checkout,Navigation,Validate proceeding to checkout from the cart page
+TS_17,Checkout,Shipping,Validate entering valid shipping and billing addresses
+TS_18,Checkout,Validation,Validate checkout form validation for missing mandatory fields
+TS_19,Checkout,Promo Code,Validate applying valid and expired discount codes
+TS_20,Payment,Credit Card,Validate Credit Card payment processing with valid card details
+TS_21,Payment,Gateways,Validate system rejects invalid or expired credit card details
+TS_22,Orders,Confirmation,Validate Order Confirmation page displays correct order ID and total
+TS_23,Orders,Email Alert,Validate order confirmation email is triggered
+TS_24,Orders,History,Validate Order History page in User Profile accurately reflects recent order
+TS_25,UI/UX,Responsiveness,Validate Home Page and Checkout flow on mobile viewing resolutions
